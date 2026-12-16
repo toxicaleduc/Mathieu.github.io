@@ -131,4 +131,234 @@
 
     /* Filtres */
     .filters { margin: 1.5rem 0 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-    .filters span { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-right: 0.
+    .filters span { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-right: 0.3rem; }
+
+    /* Cartes d'expérience & labs */
+    h2 {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      margin: 1.5rem 0 0.85rem;
+      color: var(--text);
+    }
+    h2::before { content: "> "; color: var(--accent); }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 0.9rem;
+      border-left: 4px solid var(--accent);
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .badge-type {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-right: 0.5rem;
+    }
+
+    .date { font-family: var(--mono); color: var(--muted); font-size: 0.85rem; }
+    .details { display: none; margin-top: 0.75rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
+    .details li { margin-bottom: 0.35rem; }
+    .card.open .details { display: block; }
+    .toggle-details { margin-top: 0.65rem; font-size: 0.82rem; padding: 0.25rem 0.6rem; }
+    .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(2, 132, 199, 0.08);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    @media print {
+      .actions, .filters, .toggle-details, .prompt { display: none !important; }
+      .details { display: block !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0; font-size: 11pt; }
+      header, .skill-box, .card {
+        background: #fff !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+      }
+      .card { border-left: 3px solid #0284c7 !important; page-break-inside: avoid; }
+      .tag { color: #0284c7 !important; border-color: #cbd5e1 !important; }
+      .meta a { color: #000 !important; border: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="prompt">mbaron@infra:~$ ./afficher_cv.sh --poste=TSSR</span>
+        <h1>Mathieu Baron</h1>
+        <p class="subtitle">Technicienne Supérieure Systèmes et Réseaux (TSSR) • Support N1/N2</p>
+        <p class="meta">
+          Charente / Télétravail • 
+          <a href="mailto:baronmathieu16@proton.me">baronmathieu16@proton.me</a> • 
+          <a href="tel:0777068311">07.77.06.83.11</a>
+        </p>
+      </div>
+      <div class="actions">
+        <button onclick="toggleTheme()">🌓 Thème</button>
+        <button onclick="window.print()">📄 Version PDF</button>
+      </div>
+    </header>
+
+    <!-- Synthèse des compétences techniques -->
+    <section class="skills-grid">
+      <div class="skill-box">
+        <h3>[Systèmes]</h3>
+        <p>Windows Server (AD DS, DNS, DHCP, GPO), Linux Debian (installation & durcissement), droits et accès</p>
+      </div>
+      <div class="skill-box">
+        <h3>[Réseaux & Sécurité]</h3>
+        <p>TCP/IP, configuration de switches, VLAN, pare-feux OPNsense & pfSense, diagnostic réseau</p>
+      </div>
+      <div class="skill-box">
+        <h3>[Virtualisation]</h3>
+        <p>VMware Workstation, Cisco Packet Tracer, maquettage d'infrastructures et tests en environnement isolé</p>
+      </div>
+      <div class="skill-box">
+        <h3>[Support & Parc]</h3>
+        <p>GLPI (gestion de tickets), déploiement matériel physique, gestion des habilitations utilisateurs</p>
+      </div>
+    </section>
+
+    <!-- Filtres interactifs -->
+    <div class="filters">
+      <span>--filter :</span>
+      <button class="active" onclick="filterItems('all', this)">Tout</button>
+      <button onclick="filterItems('sys', this)">Systèmes</button>
+      <button onclick="filterItems('net', this)">Réseaux & Sécurité</button>
+      <button onclick="filterItems('support', this)">Support & Terrain</button>
+    </div>
+
+    <h2>Expérience, Diplôme & Labs Techniques</h2>
+    <section id="items">
+      <article class="card open" data-category="sys net support">
+        <div class="card-header">
+          <div>
+            <span class="badge-type">Stage TSSR</span>
+            <strong>Technicienne Systèmes, Réseaux & Support — GrandAngoulême</strong>
+          </div>
+          <span class="date">2026 • 3 semaines</span>
+        </div>
+        <p>Intervention au sein de l'infrastructure informatique de la collectivité : support utilisateurs, administration Active Directory et déploiement réseau/matériel.</p>
+        <ul class="details">
+          <li>Traitement, suivi et résolution des demandes et incidents utilisateurs via l'outil de ticketing <strong>GLPI</strong>.</li>
+          <li>Gestion des accès et habilitations : création et administration des comptes utilisateurs sous <strong>Active Directory (AD DS)</strong>.</li>
+          <li>Configuration de switches et mise en place de segmentation réseau par <strong>VLAN</strong>.</li>
+          <li>Installation, brassage et mise en service d'équipements et postes physiques sur site.</li>
+        </ul>
+        <button class="toggle-details" onclick="toggleDetails(this)">− Masquer les détails</button>
+        <div class="tags">
+          <span class="tag">GLPI</span>
+          <span class="tag">Active Directory (AD DS)</span>
+          <span class="tag">Switches / VLAN</span>
+          <span class="tag">Déploiement matériel</span>
+          <span class="tag">Support N1/N2</span>
+        </div>
+      </article>
+
+      <article class="card open" data-category="sys net">
+        <div class="card-header">
+          <div>
+            <span class="badge-type">Labs & Projets</span>
+            <strong>Déploiement d'Infrastructures Virtualisées & Sécurisation</strong>
+          </div>
+          <span class="date">Environnements Labs</span>
+        </div>
+        <p>Conception, administration et sécurisation de maquettes systèmes et réseaux sous VMware Workstation et Cisco Packet Tracer.</p>
+        <ul class="details">
+          <li><strong>Infrastructure Windows Server :</strong> déploiement complet d'un contrôleur de domaine <strong>AD DS</strong> avec services <strong>DNS</strong> et <strong>DHCP</strong>.</li>
+          <li><strong>Administration Linux :</strong> installation et <strong>durcissement (hardening)</strong> de serveurs <strong>Debian</strong> (gestion des accès, services minimaux, sécurisation réseau).</li>
+          <li><strong>Réseaux & Pare-feux :</strong> segmentation par <strong>VLAN</strong> et mise en œuvre de politiques de filtrage et routage sous <strong>OPNsense</strong> et <strong>pfSense</strong>.</li>
+        </ul>
+        <button class="toggle-details" onclick="toggleDetails(this)">− Masquer les détails</button>
+        <div class="tags">
+          <span class="tag">VMware Workstation</span>
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">AD DS / DNS / DHCP</span>
+          <span class="tag">Debian durci</span>
+          <span class="tag">OPNsense / pfSense</span>
+        </div>
+      </article>
+
+      <article class="card" data-category="sys net support">
+        <div class="card-header">
+          <div>
+            <span class="badge-type">Diplôme</span>
+            <strong>Titre Professionnel TSSR (Niveau 5 / Bac+2) — STUDI</strong>
+          </div>
+          <span class="date">Obtenu en 2026</span>
+        </div>
+        <p>Technicienne Supérieure Systèmes et Réseaux : exploitation et maintien en condition opérationnelle des infrastructures et support aux utilisateurs.</p>
+        <ul class="details">
+          <li>Assister les utilisateurs en centre de services (diagnostic, résolution d'incidents, gestion de parc).</li>
+          <li>Maintenir, exploiter et sécuriser une infrastructure centralisée Windows et Linux.</li>
+          <li>Maintenir et exploiter une infrastructure distribuée et contribuer à sa sécurisation.</li>
+        </ul>
+        <button class="toggle-details" onclick="toggleDetails(this)">+ Détails techniques</button>
+        <div class="tags">
+          <span class="tag">Titre Pro TSSR</span>
+          <span class="tag">Windows & Linux</span>
+          <span class="tag">Réseaux & Sécurité</span>
+          <span class="tag">STUDI</span>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+
+    function filterItems(category, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        const cats = card.dataset.category.split(' ');
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none';
+      });
+    }
+
+    function toggleDetails(btn) {
+      const card = btn.closest('.card');
+      card.classList.toggle('open');
+      btn.textContent = card.classList.contains('open') ? '− Masquer les détails' : '+ Détails techniques';
+    }
+  </script>
+</body>
+</html>
