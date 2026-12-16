@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Interactif — Prénom Nom</title>
+  <title>CV — Technicienne Supérieure Systèmes & Réseaux</title>
   <style>
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #2563eb;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
       --border: #e2e8f0;
     }
     [data-theme="dark"] {
-      --bg: #0f172a;
+      --bg: #0b1120;
       --card: #1e293b;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,11 +28,11 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       padding: 2rem 1rem;
       transition: background 0.2s, color 0.2s;
     }
-    .container { max-width: 850px; margin: 0 auto; }
+    .container { max-width: 900px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
@@ -40,16 +42,18 @@
       padding-bottom: 1.5rem;
       border-bottom: 2px solid var(--border);
     }
-    h1 { font-size: 2rem; }
-    .subtitle { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
+    h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--accent); font-weight: 600; font-size: 1.1rem; margin-top: 0.2rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-top: 0.4rem; }
     .actions { display: flex; gap: 0.5rem; }
     button {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.5rem 0.9rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 6px;
       cursor: pointer;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: all 0.15s;
     }
@@ -58,43 +62,75 @@
       color: #ffffff;
       border-color: var(--accent);
     }
-    .filters { margin: 1.5rem 0; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* Grille de compétences rapides */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0;
+    }
+    .skill-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+    }
+    .skill-box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .skill-box p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Filtres */
+    .filters { margin: 1.5rem 0 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .filters span { font-size: 0.85rem; color: var(--muted); margin-right: 0.3rem; }
+
+    /* Cartes d'expérience & labs */
+    h2 { font-size: 1.25rem; margin: 1.5rem 0 0.85rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-      transition: transform 0.15s;
+      padding: 1.2rem;
+      margin-bottom: 0.9rem;
+      border-left: 4px solid var(--accent);
     }
-    .card:hover { transform: translateY(-2px); }
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
-    .date { color: var(--muted); font-size: 0.9rem; }
+    .badge-type {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+    .date { color: var(--muted); font-size: 0.88rem; }
+    .details { display: none; margin-top: 0.75rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
+    .details li { margin-bottom: 0.3rem; }
+    .card.open .details { display: block; }
+    .toggle-details { margin-top: 0.65rem; font-size: 0.82rem; padding: 0.25rem 0.6rem; }
     .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.75rem; }
     .tag {
-      font-size: 0.8rem;
-      padding: 0.2rem 0.6rem;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
       border-radius: 999px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--muted);
     }
-    .details { display: none; margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; }
-    .card.open .details { display: block; }
-    .toggle-details { margin-top: 0.6rem; font-size: 0.85rem; padding: 0.3rem 0.6rem; }
 
     @media print {
       .actions, .filters, .toggle-details { display: none !important; }
       .details { display: block !important; }
-      body { background: #fff; color: #000; padding: 0; }
-      .card { border: none; border-bottom: 1px solid #ccc; border-radius: 0; }
+      body { background: #fff; color: #000; padding: 0; font-size: 11pt; }
+      .card { border: 1px solid #ddd; border-left: 3px solid #0284c7; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -103,57 +139,111 @@
     <header>
       <div>
         <h1>Prénom Nom</h1>
-        <p class="subtitle">Titre du poste recherché</p>
-        <p class="date">Ville • email@exemple.fr • github.com/pseudo</p>
+        <p class="subtitle">Technicienne Supérieure Systèmes et Réseaux (TSSR)</p>
+        <p class="meta">Mobilité / Ville • email@exemple.fr • LinkedIn • GitHub</p>
       </div>
       <div class="actions">
-        <button id="themeBtn" onclick="toggleTheme()">🌙 Thème</button>
-        <button onclick="window.print()">📄 Export PDF</button>
+        <button onclick="toggleTheme()">🌓 Thème</button>
+        <button onclick="window.print()">📄 Version PDF</button>
       </div>
     </header>
 
+    <!-- Synthèse des compétences techniques -->
+    <section class="skills-grid">
+      <div class="skill-box">
+        <h3>🖥️ Systèmes</h3>
+        <p>Windows Server (AD, DNS, DHCP, GPO), Linux Debian, scripting Bash / PowerShell</p>
+      </div>
+      <div class="skill-box">
+        <h3>🌐 Réseaux & Sécurité</h3>
+        <p>TCP/IP, VLAN, routage inter-VLAN, pare-feu (UFW, pfSense), VPN, diagnostic</p>
+      </div>
+      <div class="skill-box">
+        <h3>☁️ Virtualisation & Outils</h3>
+        <p>VMware Workstation, VirtualBox, Cisco Packet Tracer, sauvegarde, supervision</p>
+      </div>
+      <div class="skill-box">
+        <h3>🎧 Support & Méthode</h3>
+        <p>GLPI (tickets, parc, ITIL), prise en main à distance, rédaction de procédures</p>
+      </div>
+    </section>
+
+    <!-- Filtres interactifs -->
     <div class="filters">
-      <button class="active" onclick="filterItems('all', this)">Tout afficher</button>
-      <button onclick="filterItems('tech', this)">Technique</button>
-      <button onclick="filterItems('projet', this)">Gestion & Projets</button>
+      <span>Filtrer par domaine :</span>
+      <button class="active" onclick="filterItems('all', this)">Tout</button>
+      <button onclick="filterItems('sys', this)">Systèmes</button>
+      <button onclick="filterItems('net', this)">Réseaux</button>
+      <button onclick="filterItems('support', this)">Support & Gestion</button>
     </div>
 
-    <section id="experiences">
-      <article class="card" data-category="tech">
+    <h2>Formation, Expériences & Labs Techniques</h2>
+    <section id="items">
+      <article class="card" data-category="sys net">
         <div class="card-header">
-          <h3>Intitulé du poste / Projet 1</h3>
-          <span class="date">2025 — 2026</span>
+          <div>
+            <span class="badge-type">Diplôme</span>
+            <strong>Titre Professionnel TSSR (Niveau 5 / Bac+2)</strong>
+          </div>
+          <span class="date">2026</span>
         </div>
-        <p>Résumé court de la mission principale et des résultats obtenus.</p>
-        <div class="details">
-          <ul>
-            <li>Détail technique ou réalisation chiffrée n°1.</li>
-            <li>Environnement technique, outils déployés et méthodologie.</li>
-          </ul>
-        </div>
-        <button class="toggle-details" onclick="toggleDetails(this)">+ Voir les détails</button>
+        <p>Administration d'infrastructures systèmes et réseaux sécurisées, support utilisateurs et gestion de parc.</p>
+        <ul class="details">
+          <li>Déploiement et administration d'un domaine Active Directory sous Windows Server avec stratégies de groupe (GPO).</li>
+          <li>Administration de serveurs Linux Debian (services réseau, droits, pare-feu UFW, automatisation).</li>
+          <li>Segmentation réseau (VLAN), routage et sécurisation des accès.</li>
+        </ul>
+        <button class="toggle-details" onclick="toggleDetails(this)">+ Détails techniques</button>
         <div class="tags">
-          <span class="tag">Compétence 1</span>
-          <span class="tag">Compétence 2</span>
+          <span class="tag">Windows Server</span>
+          <span class="tag">Debian</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">ITIL / GLPI</span>
         </div>
       </article>
 
-      <article class="card" data-category="projet">
+      <article class="card" data-category="sys net">
         <div class="card-header">
-          <h3>Intitulé du poste / Projet 2</h3>
-          <span class="date">2024 — 2025</span>
+          <div>
+            <span class="badge-type">Lab & Projet</span>
+            <strong>Architecture Infrastructure Multi-Sites Virtualisée</strong>
+          </div>
+          <span class="date">Projet technique</span>
         </div>
-        <p>Résumé court d'une expérience axée coordination, pilotage ou communication.</p>
-        <div class="details">
-          <ul>
-            <li>Pilotage de projets transverses et coordination d'équipe.</li>
-            <li>Création de supports et suivi opérationnel.</li>
-          </ul>
-        </div>
-        <button class="toggle-details" onclick="toggleDetails(this)">+ Voir les détails</button>
+        <p>Conception complète d'un environnement d'entreprise sous VMware Workstation et Cisco Packet Tracer.</p>
+        <ul class="details">
+          <li>Création des topologies réseau, plans d'adressage IP et interconnexion VLAN.</li>
+          <li>Mise en place des contrôleurs de domaine, serveurs de fichiers, DHCP/DNS et politique de sauvegarde.</li>
+          <li>Rédaction de la documentation technique d'exploitation et des procédures utilisateurs.</li>
+        </ul>
+        <button class="toggle-details" onclick="toggleDetails(this)">+ Détails techniques</button>
         <div class="tags">
+          <span class="tag">VMware</span>
+          <span class="tag">Packet Tracer</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">Documentation</span>
+        </div>
+      </article>
+
+      <article class="card" data-category="support">
+        <div class="card-header">
+          <div>
+            <span class="badge-type">Expérience</span>
+            <strong>Gestion de projets, communication & coordination (Secteur public)</strong>
+          </div>
+          <span class="date">Expérience antérieure</span>
+        </div>
+        <p>Pilotage d'actions opérationnelles, vulgarisation technique et coordination multi-interlocuteurs.</p>
+        <ul class="details">
+          <li>Traduction de contraintes techniques en supports clairs et accessibles aux usagers.</li>
+          <li>Suivi de prestataires, respect des délais et gestion des priorités.</li>
+          <li>Atout direct pour le support niveau 1/2 : écoute active, pédagogie et rédaction de bases de connaissances.</li>
+        </ul>
+        <button class="toggle-details" onclick="toggleDetails(this)">+ Détails techniques</button>
+        <div class="tags">
+          <span class="tag">Relation usagers</span>
+          <span class="tag">Rédaction</span>
           <span class="tag">Gestion de projet</span>
-          <span class="tag">Communication</span>
         </div>
       </article>
     </section>
@@ -174,14 +264,15 @@
       document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.card').forEach(card => {
-        card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+        const cats = card.dataset.category.split(' ');
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none';
       });
     }
 
     function toggleDetails(btn) {
       const card = btn.closest('.card');
       card.classList.toggle('open');
-      btn.textContent = card.classList.contains('open') ? '− Masquer les détails' : '+ Voir les détails';
+      btn.textContent = card.classList.contains('open') ? '− Masquer les détails' : '+ Détails techniques';
     }
   </script>
 </body>
