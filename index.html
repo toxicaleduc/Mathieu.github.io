@@ -1,51 +1,83 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV — Technicienne Supérieure Systèmes & Réseaux</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
+      --bg: #f1f5f9;
+      --grid-color: rgba(2, 132, 199, 0.08);
+      --glow-color: rgba(2, 132, 199, 0.12);
+      --card: rgba(255, 255, 255, 0.92);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
       --accent-soft: #e0f2fe;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #1e293b;
+      --bg: #060b14;
+      --grid-color: rgba(56, 189, 248, 0.07);
+      --glow-color: rgba(14, 165, 233, 0.18);
+      --card: rgba(15, 23, 42, 0.85);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-soft: #0c4a6e;
-      --border: #334155;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: #1e293b;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      /* Grille technique + halo lumineux type infrastructure/réseau */
+      background-image:
+        radial-gradient(circle at 50% 0%, var(--glow-color) 0%, transparent 65%),
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.55;
       padding: 2rem 1rem;
-      transition: background 0.2s, color 0.2s;
+      transition: background-color 0.2s, color 0.2s;
     }
+
     .container { max-width: 900px; margin: 0 auto; }
+
     header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 1rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 2px solid var(--border);
+      padding: 1.5rem;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
     }
+
+    .prompt {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: #10b981;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
     h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
     .subtitle { color: var(--accent); font-weight: 600; font-size: 1.1rem; margin-top: 0.2rem; }
     .meta { color: var(--muted); font-size: 0.92rem; margin-top: 0.4rem; }
     .actions { display: flex; gap: 0.5rem; }
+
     button {
       background: var(--card);
       color: var(--text);
@@ -53,14 +85,16 @@
       padding: 0.45rem 0.85rem;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: all 0.15s;
     }
+
     button:hover, button.active {
       background: var(--accent);
-      color: #ffffff;
+      color: #060b14;
       border-color: var(--accent);
+      font-weight: 600;
     }
 
     /* Grille de compétences rapides */
@@ -70,29 +104,56 @@
       gap: 0.85rem;
       margin: 1.5rem 0;
     }
+
     .skill-box {
       background: var(--card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.9rem;
+      padding: 0.95rem;
+      transition: border-color 0.2s, transform 0.2s;
     }
-    .skill-box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.4rem; }
+
+    .skill-box:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .skill-box h3 {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
     .skill-box p { font-size: 0.88rem; color: var(--muted); }
 
     /* Filtres */
     .filters { margin: 1.5rem 0 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-    .filters span { font-size: 0.85rem; color: var(--muted); margin-right: 0.3rem; }
+    .filters span { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-right: 0.3rem; }
 
     /* Cartes d'expérience & labs */
-    h2 { font-size: 1.25rem; margin: 1.5rem 0 0.85rem; }
+    h2 {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      margin: 1.5rem 0 0.85rem;
+      color: var(--text);
+    }
+    h2::before { content: "> "; color: var(--accent); }
+
     .card {
       background: var(--card);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.2rem;
       margin-bottom: 0.9rem;
       border-left: 4px solid var(--accent);
+      transition: border-color 0.2s;
     }
+
+    .card:hover { border-color: var(--accent); }
+
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -101,7 +162,9 @@
       gap: 0.5rem;
       margin-bottom: 0.4rem;
     }
+
     .badge-type {
+      font-family: var(--mono);
       font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -109,28 +172,38 @@
       border-radius: 4px;
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       margin-right: 0.5rem;
     }
-    .date { color: var(--muted); font-size: 0.88rem; }
+
+    .date { font-family: var(--mono); color: var(--muted); font-size: 0.85rem; }
     .details { display: none; margin-top: 0.75rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
     .details li { margin-bottom: 0.3rem; }
     .card.open .details { display: block; }
     .toggle-details { margin-top: 0.65rem; font-size: 0.82rem; padding: 0.25rem 0.6rem; }
     .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
     .tag {
-      font-size: 0.78rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
       padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      background: var(--bg);
+      border-radius: 4px;
+      background: rgba(2, 132, 199, 0.08);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--accent);
     }
 
     @media print {
-      .actions, .filters, .toggle-details { display: none !important; }
+      .actions, .filters, .toggle-details, .prompt { display: none !important; }
       .details { display: block !important; }
-      body { background: #fff; color: #000; padding: 0; font-size: 11pt; }
-      .card { border: 1px solid #ddd; border-left: 3px solid #0284c7; page-break-inside: avoid; }
+      body { background: #fff !important; color: #000 !important; padding: 0; font-size: 11pt; }
+      header, .skill-box, .card {
+        background: #fff !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+      }
+      .card { border-left: 3px solid #0284c7 !important; page-break-inside: avoid; }
+      .tag { color: #0284c7 !important; border-color: #cbd5e1 !important; }
     }
   </style>
 </head>
@@ -138,6 +211,7 @@
   <div class="container">
     <header>
       <div>
+        <span class="prompt">tssr@infra:~$ ./afficher_cv.sh --profil=junior</span>
         <h1>Prénom Nom</h1>
         <p class="subtitle">Technicienne Supérieure Systèmes et Réseaux (TSSR)</p>
         <p class="meta">Mobilité / Ville • email@exemple.fr • LinkedIn • GitHub</p>
@@ -151,26 +225,26 @@
     <!-- Synthèse des compétences techniques -->
     <section class="skills-grid">
       <div class="skill-box">
-        <h3>🖥️ Systèmes</h3>
+        <h3>[Systèmes]</h3>
         <p>Windows Server (AD, DNS, DHCP, GPO), Linux Debian, scripting Bash / PowerShell</p>
       </div>
       <div class="skill-box">
-        <h3>🌐 Réseaux & Sécurité</h3>
+        <h3>[Réseaux & Sécurité]</h3>
         <p>TCP/IP, VLAN, routage inter-VLAN, pare-feu (UFW, pfSense), VPN, diagnostic</p>
       </div>
       <div class="skill-box">
-        <h3>☁️ Virtualisation & Outils</h3>
+        <h3>[Virtualisation]</h3>
         <p>VMware Workstation, VirtualBox, Cisco Packet Tracer, sauvegarde, supervision</p>
       </div>
       <div class="skill-box">
-        <h3>🎧 Support & Méthode</h3>
+        <h3>[Support & ITIL]</h3>
         <p>GLPI (tickets, parc, ITIL), prise en main à distance, rédaction de procédures</p>
       </div>
     </section>
 
     <!-- Filtres interactifs -->
     <div class="filters">
-      <span>Filtrer par domaine :</span>
+      <span>--filter :</span>
       <button class="active" onclick="filterItems('all', this)">Tout</button>
       <button onclick="filterItems('sys', this)">Systèmes</button>
       <button onclick="filterItems('net', this)">Réseaux</button>
@@ -229,7 +303,7 @@
         <div class="card-header">
           <div>
             <span class="badge-type">Expérience</span>
-            <strong>Gestion de projets, communication & coordination (Secteur public)</strong>
+            <strong>Gestion de projets, communication & coordination</strong>
           </div>
           <span class="date">Expérience antérieure</span>
         </div>
@@ -256,8 +330,9 @@
       html.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
     }
-    if (localStorage.getItem('theme') === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
     }
 
     function filterItems(category, btn) {
@@ -265,15 +340,4 @@
       btn.classList.add('active');
       document.querySelectorAll('.card').forEach(card => {
         const cats = card.dataset.category.split(' ');
-        card.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none';
-      });
-    }
-
-    function toggleDetails(btn) {
-      const card = btn.closest('.card');
-      card.classList.toggle('open');
-      btn.textContent = card.classList.contains('open') ? '− Masquer les détails' : '+ Détails techniques';
-    }
-  </script>
-</body>
-</html>
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none
