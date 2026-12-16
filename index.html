@@ -340,4 +340,15 @@
       btn.classList.add('active');
       document.querySelectorAll('.card').forEach(card => {
         const cats = card.dataset.category.split(' ');
-        card.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none';
+      });
+    }
+
+    function toggleDetails(btn) {
+      const card = btn.closest('.card');
+      card.classList.toggle('open');
+      btn.textContent = card.classList.contains('open') ? '− Masquer les détails' : '+ Détails techniques';
+    }
+  </script>
+</body>
+</html>
